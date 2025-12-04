@@ -1,0 +1,32 @@
+.layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: background 0.3s ease;
+}
+
+/* Light mode */
+[data-theme='light'] .layout::after,
+.layout::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: radial-gradient(circle at 10% 20%, rgba(16, 185, 129, 0.08), transparent 45%),
+    radial-gradient(circle at 80% 30%, rgba(14, 165, 233, 0.08), transparent 40%);
+}
+
+/* Dark mode */
+[data-theme='dark'] .layout::after {
+  background: radial-gradient(circle at 10% 20%, rgba(16, 185, 129, 0.15), transparent 45%),
+    radial-gradient(circle at 80% 30%, rgba(14, 165, 233, 0.18), transparent 40%);
+}
+
+.main-content {
+  flex: 1;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 3vw, 3rem);
+}

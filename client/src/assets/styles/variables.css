@@ -1,0 +1,66 @@
+:root {
+  /* Brand Colors - Healthy Green Theme */
+  --primary-color: #10b981;
+  --primary-hover: #34d399;
+  --secondary-color: #0ea5e9;
+  --secondary-hover: #38bdf8;
+  --accent-color: #22c55e;
+  --accent-alt: #f59e0b;
+  --gradient-brand: linear-gradient(135deg, #10b981 0%, #34d399 40%, #0ea5e9 100%);
+
+  /* Semantic Colors */
+  --success-color: #22c55e;
+  --warning-color: #f59e0b;
+  --error-color: #ef4444;
+  --info-color: #06b6d4;
+
+  /* Background Layers */
+  --background: #f0fdf4;
+  --background-soft: #f7fee7;
+  --background-dark: #0f172a;
+  --card-background: #ffffff;
+  --card-glass: rgba(255, 255, 255, 0.85);
+  --overlay-background: rgba(15, 23, 42, 0.6);
+
+  /* Text Colors */
+  --text-primary: #1f2937;
+  --text-secondary: #6b7280;
+  --text-muted: #9ca3af;
+  --text-white: #ffffff;
+
+  /* Border & Elevation */
+  --border-color: #e2e8f0;
+  --border-strong: #d0d7e3;
+  --border-radius-sm: 10px;
+  --border-radius-md: 16px;
+  --border-radius-lg: 24px;
+  --shadow-xs: 0 5px 15px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 10px 30px rgba(15, 23, 42, 0.08);
+  --shadow-md: 0 20px 45px rgba(15, 23, 42, 0.12);
+  --shadow-lg: 0 35px 65px rgba(15, 23, 42, 0.18);
+
+  /* Spacing Scale */
+  --spacing-2xs: 4px;
+  --spacing-xs: 8px;
+  --spacing-sm: 12px;
+  --spacing-md: 20px;
+  --spacing-lg: 32px;
+  --spacing-xl: 48px;
+  --spacing-2xl: 72px;
+
+  /* Typography */
+  --font-family-base: 'Inter', 'Poppins', 'Segoe UI', sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 2rem;
+  --font-size-hero: clamp(2.75rem, 5vw, 4.5rem);
+
+  /* Motion */
+  --transition-fast: 0.2s ease;
+  --transition-base: 0.35s ease;
+  --transition-slow: 0.55s ease;
+  --transition-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
