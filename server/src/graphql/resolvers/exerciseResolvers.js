@@ -1,5 +1,6 @@
 const Exercise = require('../../models/Exercise');
 const mongoose = require('mongoose');
+const { validateExerciseInput } = require('../../utils/validators');
 
 const exerciseResolvers = {
   Query: {
@@ -22,13 +23,14 @@ const exerciseResolvers = {
 
   Mutation: {
     createExercise: async (_, { title, reps, load }, { user }) => {
-      // Validate input
-      if (!title || !reps || !load) {
-        throw new Error('All fields are required');
+      // Validate input (a load of 0 kg is valid: bodyweight exercises)
+      const errors = validateExerciseInput(title, reps, load);
+      if (errors.length > 0) {
+        throw new Error(errors.join(', '));
       }
 
       const exercise = await Exercise.create({
-        title,
+        title: title.trim(),
         reps,
         load,
         userId: user?.id || null,
@@ -45,6 +47,16 @@ const exerciseResolvers = {
       const exercise = await Exercise.findById(id);
       if (!exercise) {
         throw new Error('Exercise not found');
+      }
+
+      // Check the new values together with the ones that stay unchanged
+      const errors = validateExerciseInput(
+        title ?? exercise.title,
+        reps ?? exercise.reps,
+        load ?? exercise.load
+      );
+      if (errors.length > 0) {
+        throw new Error(errors.join(', '));
       }
 
       // Update fields if provided
